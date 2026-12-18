@@ -47,6 +47,11 @@ public class SneakerController {
     @PostMapping
     public ResponseEntity<Sneaker> create(@Valid @RequestBody Sneaker sneaker) {
         Sneaker savedSneaker = sneakerService.create(sneaker);
+
+        if (savedSneaker == null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Sneaker with the same brand and model already exists.");
+        }
+
         return ResponseEntity.status(HttpStatus.CREATED).body(savedSneaker);
     }
 
