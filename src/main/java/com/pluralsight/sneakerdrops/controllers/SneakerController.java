@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.time.Year;
 import java.util.List;
 
 @RestController
@@ -46,6 +47,8 @@ public class SneakerController {
 
     @PostMapping
     public ResponseEntity<Sneaker> create(@Valid @RequestBody Sneaker sneaker) {
+        checkReleaseYear(sneaker);
+
         Sneaker savedSneaker = sneakerService.create(sneaker);
 
         if (savedSneaker == null) {
@@ -57,6 +60,8 @@ public class SneakerController {
 
     @PutMapping("/{id}")
     public Sneaker update(@Valid @RequestBody Sneaker sneaker, @PathVariable int id) {
+        checkReleaseYear(sneaker);
+
         Sneaker updatedSneaker = sneakerService.update(sneaker, id);
 
         if (updatedSneaker == null) {
@@ -75,5 +80,13 @@ public class SneakerController {
         }
 
         return ResponseEntity.noContent().build();
+    }
+
+    private void checkReleaseYear(Sneaker sneaker) {
+        int year = Year.now().getValue();
+
+        if (sneaker.getReleaseYear() > year) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Sneaker release year is later than this year.");
+        }
     }
 }
