@@ -2,6 +2,7 @@ package com.pluralsight.sneakerdrops.controllers;
 
 import com.pluralsight.sneakerdrops.models.Sneaker;
 import com.pluralsight.sneakerdrops.services.SneakerService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -44,7 +45,7 @@ public class SneakerController {
     }
 
     @PostMapping
-    public ResponseEntity<Sneaker> create(@RequestBody Sneaker sneaker) {
+    public ResponseEntity<Sneaker> create(@Valid @RequestBody Sneaker sneaker) {
         Sneaker savedSneaker = sneakerService.create(sneaker);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedSneaker);
     }

@@ -1,6 +1,9 @@
 package com.pluralsight.sneakerdrops.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 
@@ -13,12 +16,16 @@ public class Sneaker {
     @Column(name = "sneaker_id")
     private int sneakerId;
 
+    @NotBlank(message = "A brand is required.")
     @Column(name = "brand")
     private String brand;
 
+    @NotBlank(message = "A model is required.")
     @Column(name = "model")
     private String model;
 
+    @NotNull(message = "A price is required.")
+    @Min(value = 0, message = "The price can not be negative.")
     @Column(name = "price")
     private BigDecimal price;
 
